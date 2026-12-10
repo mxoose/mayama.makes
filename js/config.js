@@ -1,20 +1,15 @@
 /**
- * MAYAMA MAKES — Studio Configuration
- * Edit this file to update your Google Apps Script URL, currency, hours, lookbook items, or prices.
+ * MAYAMA MAKES - Studio Configuration
+ * Edit this file to update your Google Apps Script URL, studio hours, lookbook items, or starting prices.
  */
 const STUDIO_CONFIG = {
   brandName: "MAYAMA MAKES",
   locationLabel: "BY APPOINTMENT · PRIVATE ATELIER",
-  studioAddress: "Private Studio — Full address shared upon fitting confirmation",
-  pickupHours: "Tue–Fri 11:00 AM – 6:00 PM · Sat 11:00 AM – 4:00 PM",
+  studioAddress: "Private Studio - Full address shared upon fitting confirmation",
+  pickupHours: "Tue-Fri 11:00 AM - 6:00 PM · Sat 11:00 AM - 4:00 PM",
   instagramHandle: "@mayama.makes",
   instagramUrl: "https://www.instagram.com/mayama.makes",
   contactEmail: "hello@mayamamakes.com",
-
-  // Currency & Default Measurement Unit
-  currencyCode: "USD",
-  currencySymbol: "$",
-  defaultUnit: "in", // "in" or "cm"
 
   // Paste your deployed Google Apps Script Web App (/exec) URL below:
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2_Ma7x2XOsd6yxZf3Ua3mjyFiwCDMjcapxaQguOv5-yjMWXs62Lnc4zNg9-L99OzLyA/exec",
@@ -51,33 +46,33 @@ const STUDIO_CONFIG = {
   alterationServices: [
     {
       name: "Trouser & Denim Hemming",
-      detail: "Original hem, blind stitch, or cuffed finish · 3–5 business days",
-      startingAmount: 20
+      detail: "Original hem, blind stitch, or cuffed finish · 3-5 business days",
+      startingPrice: "From $20"
     },
     {
       name: "Waist, Seat & Taper Adjustment",
-      detail: "Precision taking-in or letting-out along seams · 4–6 business days",
-      startingAmount: 35
+      detail: "Precision taking-in or letting-out along seams · 4-6 business days",
+      startingPrice: "From $35"
     },
     {
       name: "Blazer & Coat Tailoring",
-      detail: "Sleeve shortening from crown or cuff, side suppression · 5–7 business days",
-      startingAmount: 55
+      detail: "Sleeve shortening from crown or cuff, side suppression · 5-7 business days",
+      startingPrice: "From $55"
     },
     {
       name: "Formal & Eveningwear Alterations",
-      detail: "Straps, bodice contouring, multi-layer hems · 7–10 business days",
-      startingAmount: 75
+      detail: "Straps, bodice contouring, multi-layer hems · 7-10 business days",
+      startingPrice: "From $75"
     },
     {
       name: "Bridal Gown Tailoring",
-      detail: "Bustle creation, structural bodice fit, train hemming · 2–4 weeks",
-      startingAmount: 180
+      detail: "Bustle creation, structural bodice fit, train hemming · 2-4 weeks",
+      startingPrice: "From $180"
     },
     {
       name: "Zipper & Seam Restoration",
-      detail: "Invisible zippers, lining replacement, invisible mending · 3–5 business days",
-      startingAmount: 25
+      detail: "Invisible zippers, lining replacement, invisible mending · 3-5 business days",
+      startingPrice: "From $25"
     }
   ]
 };

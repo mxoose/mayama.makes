@@ -9,6 +9,7 @@
   <meta property="og:description" content="Custom made-to-measure pieces and expert alterations. Book a fitting or track your garment online." />
   <meta property="og:type" content="website" />
 
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -73,7 +74,9 @@
           </p>
         </div>
 
-        <div class="lookbook-grid" id="lookbookGrid"></div>
+        <div class="lookbook-grid" id="lookbookGrid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
       </div>
     </section>
 
@@ -85,12 +88,14 @@
             <p class="eyebrow">02 / ATELIER SERVICES</p>
             <h2>Alterations &amp; Restoration</h2>
           </div>
-          <p class="section-note" id="pricingCurrencyNote">
-            Starting rates in USD ($). Final quotes are confirmed during your in-studio fitting appointment.
+          <p class="section-note">
+            Starting rates below. Final quotes are confirmed during your in-studio pinning session.
           </p>
         </div>
 
-        <div class="service-list" id="alterationsList"></div>
+        <div class="service-list" id="alterationsList">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
       </div>
     </section>
 
@@ -103,12 +108,14 @@
             <h2>Measurement Guide</h2>
           </div>
           <div class="unit-toggle" role="group" aria-label="Measurement Units">
-            <button type="button" class="unit-btn active" data-unit="in">INCHES (IN)</button>
-            <button type="button" class="unit-btn" data-unit="cm">CENTIMETERS (CM)</button>
+            <button type="button" class="unit-btn active" data-unit="in">INCHES</button>
+            <button type="button" class="unit-btn" data-unit="cm">CM</button>
           </div>
         </div>
 
-        <div class="measurement-grid" id="measurementGrid"></div>
+        <div class="measurement-grid" id="measurementGrid">
+          <!-- Populated dynamically from js/app.js -->
+        </div>
       </div>
     </section>
 
@@ -119,7 +126,7 @@
           <p class="eyebrow">04 / LIVE STUDIO STATUS</p>
           <h2>Track Your Garment</h2>
           <p class="section-note">
-            Enter the Ticket ID from your confirmation email and your last name to check garment progress and balance due (USD).
+            Enter the Ticket ID from your confirmation email and your last name to check garment progress and payment status.
           </p>
         </div>
 
@@ -166,141 +173,97 @@
   <aside class="drawer hidden" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer-header">
       <div>
-        <p class="eyebrow" id="drawerEyebrow">STUDIO INTAKE</p>
-        <h3 id="drawerTitle">Request a Fitting</h3>
+        <p class="eyebrow">STUDIO INTAKE</p>
+        <h3 id="drawerTitle">Book a Fitting</h3>
       </div>
       <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
     </div>
 
     <div class="drawer-body">
-      <!-- STATE A: Intake Form View -->
-      <div id="intakeFormView">
-        <p class="drawer-subtitle">
-          Complete the details below to reserve an in-studio fitting or receive an alteration estimate.
-        </p>
+      <div class="prep-note">
+        <strong>Fitting Preparation:</strong> Please bring the exact shoes and undergarments you intend to wear with your garment. Ensure alteration items are freshly cleaned.
+      </div>
 
-        <form id="intakeForm" novalidate>
-          <!-- Honeypot Anti-Spam Field -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="websiteUrl">Website</label>
-            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
-          </div>
+      <form id="intakeForm" novalidate>
+        <!-- Honeypot Anti-Spam Field (Keep Hidden) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="websiteUrl">Website</label>
+          <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+        </div>
 
-          <div class="form-section-label">01 / Garment &amp; Service</div>
+        <div class="field">
+          <label for="serviceType">Service Category *</label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="Bespoke Commission">Bespoke Commission (Custom Made)</option>
+            <option value="Alterations & Tailoring">Alterations &amp; Tailoring</option>
+            <option value="Garment Restoration">Garment Restoration / Repair</option>
+          </select>
+        </div>
 
+        <div class="field">
+          <label for="serviceItem">Specific Garment or Look *</label>
+          <input type="text" id="serviceItem" name="serviceItem" placeholder="e.g., Silk Bias Gown, Wool Trousers Hem" required />
+        </div>
+
+        <div class="form-row-2">
           <div class="field">
-            <label for="serviceType">Service Category *</label>
-            <select id="serviceType" name="serviceType" required>
-              <option value="Bespoke Commission">Bespoke Commission (Custom Made)</option>
-              <option value="Alterations & Tailoring">Alterations &amp; Tailoring</option>
-              <option value="Garment Restoration">Garment Restoration / Repair</option>
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="clientEmail">Email Address *</label>
+            <input type="email" id="clientEmail" name="clientEmail" required />
+          </div>
+          <div class="field">
+            <label for="clientPhone">Phone Number *</label>
+            <input type="tel" id="clientPhone" name="clientPhone" placeholder="+1 (555) 000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="eventDate">Target / Event Date</label>
+            <input type="date" id="eventDate" name="eventDate" />
+          </div>
+          <div class="field">
+            <label for="preferredTime">Preferred Fitting Window</label>
+            <select id="preferredTime" name="preferredTime">
+              <option value="Weekday Morning (10am–1pm)">Weekday Morning (10am–1pm)</option>
+              <option value="Weekday Afternoon (1pm–5pm)">Weekday Afternoon (1pm–5pm)</option>
+              <option value="Saturday Studio (11am–4pm)">Saturday Studio (11am–4pm)</option>
             </select>
           </div>
-
-          <div class="field">
-            <label for="serviceItem">Garment Description *</label>
-            <input type="text" id="serviceItem" name="serviceItem" placeholder="e.g., Silk Bias Gown, Wool Trousers Hem" required />
-          </div>
-
-          <div class="form-section-label">02 / Client Details</div>
-
-          <div class="form-row-2">
-            <div class="field">
-              <label for="firstName">First Name *</label>
-              <input type="text" id="firstName" name="firstName" required />
-            </div>
-            <div class="field">
-              <label for="lastName">Last Name *</label>
-              <input type="text" id="lastName" name="lastName" required />
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="field">
-              <label for="clientEmail">Email *</label>
-              <input type="email" id="clientEmail" name="clientEmail" required />
-            </div>
-            <div class="field">
-              <label for="clientPhone">Phone *</label>
-              <input type="tel" id="clientPhone" name="clientPhone" placeholder="+1 (555) 000-0000" required />
-            </div>
-          </div>
-
-          <div class="form-section-label">03 / Timing &amp; Fit Notes</div>
-
-          <div class="form-row-2">
-            <div class="field">
-              <label for="eventDate">Target / Event Date</label>
-              <input type="date" id="eventDate" name="eventDate" />
-            </div>
-            <div class="field">
-              <label for="preferredTime">Fitting Window</label>
-              <select id="preferredTime" name="preferredTime">
-                <option value="Weekday Morning (10am–1pm)">Weekday Morning (10am–1pm)</option>
-                <option value="Weekday Afternoon (1pm–5pm)">Weekday Afternoon (1pm–5pm)</option>
-                <option value="Saturday Studio (11am–4pm)">Saturday Studio (11am–4pm)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field checkbox-field">
-            <input type="checkbox" id="isRush" name="isRush" />
-            <label for="isRush">Express / Rush Turnaround (under 7 days)</label>
-          </div>
-
-          <div class="field">
-            <div class="label-with-meta">
-              <label for="notes">Fit Notes &amp; Measurements</label>
-              <span class="unit-pill-indicator" id="formUnitBadge">Unit: IN</span>
-            </div>
-            <textarea id="notes" name="notes" rows="3" placeholder="Desired silhouette, fabric preferences, or optional measurements..."></textarea>
-          </div>
-
-          <div class="field">
-            <label for="photoInput">Reference Photos (Optional, max 3)</label>
-            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple />
-            <p class="field-caption" id="photoStatus">JPG, PNG, or WebP. Automatically optimized before upload.</p>
-          </div>
-
-          <div id="formErrorBanner" class="form-feedback error hidden" role="alert"></div>
-
-          <button type="submit" class="btn btn-primary btn-full" id="submitIntakeBtn">
-            Confirm Fitting Request
-          </button>
-        </form>
-      </div>
-
-      <!-- STATE B: Post-Submission Digital Claim Ticket View -->
-      <div id="confirmationPaneView" class="confirmation-pane hidden" aria-live="polite">
-        <div class="ticket-card">
-          <div class="ticket-top">
-            <span class="eyebrow">DIGITAL CLAIM TICKET</span>
-            <span class="ticket-badge">RECEIVED</span>
-          </div>
-          <div class="ticket-id-row">
-            <h2 class="ticket-number" id="confTicketId">MM-1001</h2>
-            <button type="button" class="btn btn-outline btn-sm" id="copyTicketBtn">Copy ID</button>
-          </div>
-          <p class="ticket-sub" id="confEmailNotice">
-            A copy of this claim ticket has been dispatched to your email.
-          </p>
-
-          <dl class="ticket-summary" id="confSummaryList"></dl>
         </div>
 
-        <div class="prep-note">
-          <strong>Before Your Fitting:</strong> Please bring the exact shoes and undergarments you plan to wear with your piece, and ensure alteration garments are freshly cleaned.
+        <div class="field checkbox-field">
+          <input type="checkbox" id="isRush" name="isRush" />
+          <label for="isRush">Rush / Express Turnaround Required (under 7 days)</label>
         </div>
 
-        <div class="confirmation-actions">
-          <button type="button" class="btn btn-primary btn-full" id="goToTrackerBtn">
-            View Live Order Tracker
-          </button>
-          <button type="button" class="btn btn-outline btn-full" id="newRequestBtn">
-            Submit Another Request
-          </button>
+        <div class="field">
+          <label for="notes">Fit Notes, Fabric &amp; Measurements</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Describe desired fit, fabric ideas, or optional measurements..."></textarea>
         </div>
-      </div>
+
+        <div class="field">
+          <label for="photoInput">Reference or Garment Photos (Optional, up to 3)</label>
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple />
+          <p class="field-caption" id="photoStatus">JPG, PNG, or WebP. Automatically optimized before upload.</p>
+        </div>
+
+        <div id="formFeedback" class="form-feedback hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitIntakeBtn">
+          Submit Request
+        </button>
+      </form>
     </div>
   </aside>
 
