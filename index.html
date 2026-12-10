@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayama Makes — Bespoke Garments & Precision Tailoring</title>
+  <meta name="description" content="Bespoke custom clothing, precision alterations, and garment restoration by Mayama Makes." />
+  <meta property="og:title" content="Mayama Makes — Bespoke Garments & Precision Tailoring" />
+  <meta property="og:description" content="Custom made-to-measure pieces and expert alterations. Book a fitting or track your garment online." />
+  <meta property="og:type" content="website" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-wordmark" id="brandName">MAYAMA MAKES</a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#bespoke">Bespoke</a>
+        <a href="#alterations">Alterations</a>
+        <a href="#guide">Measurements</a>
+        <a href="#track">Track</a>
+      </nav>
+      <button type="button" class="btn btn-primary btn-sm" data-open-drawer="Bespoke Commission">
+        Book Fitting
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="studioLocationEyebrow">ATELIER &amp; TAILORING STUDIO</p>
+          <h1>Bespoke Garments &amp; Precision Tailoring.</h1>
+          <p class="lead">
+            Made-to-measure silhouettes crafted from scratch alongside architectural alterations and garment restoration.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-drawer="Bespoke Commission">
+              Request a Fitting
+            </button>
+            <a href="#alterations" class="btn btn-outline">Alteration Menu</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            id="heroImage"
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85"
+            alt="Tailored garment craftsmanship at Mayama Makes"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Lookbook -->
+    <section id="bespoke" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">01 / MADE-TO-MEASURE</p>
+            <h2>Bespoke Archive</h2>
+          </div>
+          <p class="section-note">
+            Every custom piece is patterned, draped, and constructed to your exact proportions.
+          </p>
+        </div>
+
+        <div class="lookbook-grid" id="lookbookGrid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Alterations & Restoration Menu -->
+    <section id="alterations" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02 / ATELIER SERVICES</p>
+            <h2>Alterations &amp; Restoration</h2>
+          </div>
+          <p class="section-note">
+            Starting rates below. Final quotes are confirmed during your in-studio pinning session.
+          </p>
+        </div>
+
+        <div class="service-list" id="alterationsList">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Measurement Guide -->
+    <section id="guide" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 / FIT REFERENCE</p>
+            <h2>Measurement Guide</h2>
+          </div>
+          <div class="unit-toggle" role="group" aria-label="Measurement Units">
+            <button type="button" class="unit-btn active" data-unit="in">INCHES</button>
+            <button type="button" class="unit-btn" data-unit="cm">CM</button>
+          </div>
+        </div>
+
+        <div class="measurement-grid" id="measurementGrid">
+          <!-- Populated dynamically from js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Your Garment -->
+    <section id="track" class="section border-top">
+      <div class="container track-wrapper">
+        <div class="track-intro">
+          <p class="eyebrow">04 / LIVE STUDIO STATUS</p>
+          <h2>Track Your Garment</h2>
+          <p class="section-note">
+            Enter the Ticket ID from your confirmation email and your last name to check garment progress and payment status.
+          </p>
+        </div>
+
+        <form id="trackForm" class="track-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="trackTicketId">Ticket ID</label>
+              <input type="text" id="trackTicketId" name="ticketId" placeholder="e.g. MM-1001" required />
+            </div>
+            <div class="field">
+              <label for="trackLastName">Last Name</label>
+              <input type="text" id="trackLastName" name="lastName" placeholder="e.g. Rivera" required />
+            </div>
+            <button type="submit" class="btn btn-primary" id="trackSubmitBtn">Check Status</button>
+          </div>
+          <p class="form-hint" id="recentTicketHint"></p>
+        </form>
+
+        <div id="trackResult" class="track-result hidden" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer border-top">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-wordmark">MAYAMA MAKES</p>
+        <p class="footer-meta" id="footerLocation"></p>
+        <p class="footer-meta" id="footerHours"></p>
+      </div>
+      <div class="footer-links">
+        <a id="instagramLink" href="https://www.instagram.com/mayama.makes" target="_blank" rel="noopener noreferrer">
+          Instagram (@mayama.makes) ↗
+        </a>
+        <a id="emailLink" href="mailto:hello@mayamamakes.com">Email Studio</a>
+        <button type="button" class="link-btn" data-open-drawer="General Inquiry">Book a Consultation</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Fitting & Quote Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">STUDIO INTAKE</p>
+        <h3 id="drawerTitle">Book a Fitting</h3>
+      </div>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="prep-note">
+        <strong>Fitting Preparation:</strong> Please bring the exact shoes and undergarments you intend to wear with your garment. Ensure alteration items are freshly cleaned.
+      </div>
+
+      <form id="intakeForm" novalidate>
+        <!-- Honeypot Anti-Spam Field (Keep Hidden) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="websiteUrl">Website</label>
+          <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="serviceType">Service Category *</label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="Bespoke Commission">Bespoke Commission (Custom Made)</option>
+            <option value="Alterations & Tailoring">Alterations &amp; Tailoring</option>
+            <option value="Garment Restoration">Garment Restoration / Repair</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="serviceItem">Specific Garment or Look *</label>
+          <input type="text" id="serviceItem" name="serviceItem" placeholder="e.g., Silk Bias Gown, Wool Trousers Hem" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="clientEmail">Email Address *</label>
+            <input type="email" id="clientEmail" name="clientEmail" required />
+          </div>
+          <div class="field">
+            <label for="clientPhone">Phone Number *</label>
+            <input type="tel" id="clientPhone" name="clientPhone" placeholder="+1 (555) 000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="eventDate">Target / Event Date</label>
+            <input type="date" id="eventDate" name="eventDate" />
+          </div>
+          <div class="field">
+            <label for="preferredTime">Preferred Fitting Window</label>
+            <select id="preferredTime" name="preferredTime">
+              <option value="Weekday Morning (10am–1pm)">Weekday Morning (10am–1pm)</option>
+              <option value="Weekday Afternoon (1pm–5pm)">Weekday Afternoon (1pm–5pm)</option>
+              <option value="Saturday Studio (11am–4pm)">Saturday Studio (11am–4pm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field checkbox-field">
+          <input type="checkbox" id="isRush" name="isRush" />
+          <label for="isRush">Rush / Express Turnaround Required (under 7 days)</label>
+        </div>
+
+        <div class="field">
+          <label for="notes">Fit Notes, Fabric &amp; Measurements</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Describe desired fit, fabric ideas, or optional measurements..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photoInput">Reference or Garment Photos (Optional, up to 3)</label>
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple />
+          <p class="field-caption" id="photoStatus">JPG, PNG, or WebP. Automatically optimized before upload.</p>
+        </div>
+
+        <div id="formFeedback" class="form-feedback hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitIntakeBtn">
+          Submit Request
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
