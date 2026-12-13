@@ -2,7 +2,7 @@ window.STUDIO_CONFIG = {
   brandName: "mayama.makes",
   // Local repo asset paths (update filenames to match your assets/ folder)
   logoUrl: "assets/brand/output-onlinepngtools.png",
-  heroImage: "assets/gallery/brand-highlight.mov",
+  heroImage: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4",
   locationLabel: "By Appointment Only - Charlotte, NC",
 
   // Replace with your deployed Google Apps Script Web App (/exec) URL
@@ -15,25 +15,25 @@ window.STUDIO_CONFIG = {
       title: "Custom Silk Evening Dress",
       fabric: "100% Silk Charmeuse",
       description: "Made-to-measure bias silhouette with hand-rolled hem and clean lined bodice.",
-      image: "assets/gallery/brand-highlight.mov"
+      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Handcrafted Crochet & Knit Set",
       fabric: "Combed Cotton Yarn",
       description: "Custom-sized open-stitch top and skirt set made by hand to client measurements.",
-      image: "assets/gallery/piece-02.jpg"
+      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Event Gown Fit & Bustle",
       fabric: "Lace & Silk Organza",
       description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
-      image: "assets/gallery/piece-03.jpg"
+      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Tailored Linen Two-Piece",
       fabric: "Belgian Flax Linen",
       description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
-      image: "assets/gallery/piece-04.jpg"
+      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     }
   ],
 
