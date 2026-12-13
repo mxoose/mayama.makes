@@ -2,7 +2,7 @@ window.STUDIO_CONFIG = {
   brandName: "mayama.makes",
   // Local repo asset paths (update filenames to match your assets/ folder)
   logoUrl: "assets/brand/output-onlinepngtools.png",
-  heroImage: "assets/gallery/ brand-highlight.mov",
+  heroImage: "assets/gallery/brand-highlight.mov",
   locationLabel: "By Appointment Only - Charlotte, NC",
 
   // Replace with your deployed Google Apps Script Web App (/exec) URL
