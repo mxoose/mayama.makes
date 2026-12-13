@@ -15,25 +15,25 @@ window.STUDIO_CONFIG = {
       title: "Custom Silk Evening Dress",
       fabric: "100% Silk Charmeuse",
       description: "Made-to-measure bias silhouette with hand-rolled hem and clean lined bodice.",
-      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Handcrafted Crochet & Knit Set",
       fabric: "Combed Cotton Yarn",
       description: "Custom-sized open-stitch top and skirt set made by hand to client measurements.",
-      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Event Gown Fit & Bustle",
       fabric: "Lace & Silk Organza",
       description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
-      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
       title: "Tailored Linen Two-Piece",
       fabric: "Belgian Flax Linen",
       description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
-      image: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     }
   ],
 
