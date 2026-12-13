@@ -6,7 +6,7 @@ window.STUDIO_CONFIG = {
   locationLabel: "By Appointment Only - Charlotte, NC",
 
   // Replace with your deployed Google Apps Script Web App (/exec) URL
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwxUWR9cTekb3ZOVZjNZMZGz5ZQURo76KpO5FIUd_10UpyAyHIsSORG7ltiBlQ90Urr/exec",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2_Ma7x2XOsd6yxZf3Ua3mjyFiwCDMjcapxaQguOv5-yjMWXs62Lnc4zNg9-L99OzLyA/exec",
 
   // Add images or videos here — the gallery scrolls left-to-right automatically.
   // For videos, set `video` (e.g. "assets/gallery/piece-01.mp4") and optional `poster`.
