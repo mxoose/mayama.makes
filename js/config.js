@@ -15,7 +15,7 @@ window.STUDIO_CONFIG = {
       title: "Custom Silk Evening Dress",
       fabric: "100% Silk Charmeuse",
       description: "Made-to-measure bias silhouette with hand-rolled hem and clean lined bodice.",
-      image: "assets/gallery/piece-01.jpg"
+      image: "assets/gallery/brand-highlight.mov"
     },
     {
       title: "Handcrafted Crochet & Knit Set",
