@@ -1,83 +1,70 @@
-/**
- * MAYAMA MAKES — Studio Configuration
- * Edit this file to update your Google Apps Script URL, currency, hours, lookbook items, or prices.
- */
-const STUDIO_CONFIG = {
-  brandName: "MAYAMA MAKES",
-  locationLabel: "BY APPOINTMENT · PRIVATE ATELIER",
-  studioAddress: "Private Studio — Full address shared upon fitting confirmation",
-  pickupHours: "Tue–Fri 11:00 AM – 6:00 PM · Sat 11:00 AM – 4:00 PM",
-  instagramHandle: "@mayama.makes",
-  instagramUrl: "https://www.instagram.com/mayama.makes",
-  contactEmail: "hello@mayamamakes.com",
+window.STUDIO_CONFIG = {
+  brandName: "mayama.makes",
+  // Set to "assets/logo.png" once you add your logo file to the repository
+  logoUrl: "assets/brand/Mayama-Makes-logo(1).png",
+  locationLabel: "By Appointment Only • USD Pricing",
 
-  // Currency & Default Measurement Unit
-  currencyCode: "USD",
-  currencySymbol: "$",
-  defaultUnit: "in", // "in" or "cm"
-
-  // Paste your deployed Google Apps Script Web App (/exec) URL below:
+  // Replace with your deployed Google Apps Script Web App (/exec) URL
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2_Ma7x2XOsd6yxZf3Ua3mjyFiwCDMjcapxaQguOv5-yjMWXs62Lnc4zNg9-L99OzLyA/exec",
 
-  heroImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85",
+  heroImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80",
 
+  // Add as many items as you want here — the gallery scrolls left-to-right automatically
   lookbookItems: [
     {
-      title: "Draped Silk Evening Gown",
+      title: "Custom Silk Evening Dress",
       fabric: "100% Silk Charmeuse",
-      description: "Bias-cut silhouette with hand-rolled hem and internal French boning.",
+      description: "Made-to-measure bias silhouette with hand-rolled hem and clean lined bodice.",
       image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Structured Wool Blazer",
-      fabric: "Italian Virgin Wool",
-      description: "Canvas-interlined lapel, custom shoulder slope, and horn buttons.",
+      title: "Handcrafted Crochet & Knit Set",
+      fabric: "Combed Cotton Yarn",
+      description: "Custom-sized open-stitch top and skirt set made by hand to client measurements.",
+      image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Event Gown Fit & Bustle",
+      fabric: "Lace & Silk Organza",
+      description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
+      image: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      title: "Tailored Linen Two-Piece",
+      fabric: "Belgian Flax Linen",
+      description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
       image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      title: "Pleated Linen Trousers",
-      fabric: "Heavyweight Belgian Linen",
-      description: "High-waisted double pleat tailored to exact break and stride.",
-      image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      title: "Corseted Bridal Bodice",
-      fabric: "Silk Organza & Tulle",
-      description: "Multi-fitting bespoke construction with concealed spiral steel boning.",
-      image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"
     }
   ],
 
-  alterationServices: [
+  services: [
     {
-      name: "Trouser & Denim Hemming",
-      detail: "Original hem, blind stitch, or cuffed finish · 3–5 business days",
-      startingAmount: 20
+      id: "Custom-Made Garment",
+      name: "Custom-Made Garment",
+      price: "From $250",
+      turnaround: "2–5 weeks standard",
+      description: "Made from scratch to your exact measurements—dresses, sets, tops, or special occasion pieces."
     },
     {
-      name: "Waist, Seat & Taper Adjustment",
-      detail: "Precision taking-in or letting-out along seams · 4–6 business days",
-      startingAmount: 35
+      id: "Handmade Crochet / Knit Piece",
+      name: "Handmade Crochet / Knit Piece",
+      price: "From $120",
+      turnaround: "2–4 weeks standard",
+      description: "Custom-sized crochet and knitwear pieces crafted by hand in your chosen colors and yarn."
     },
     {
-      name: "Blazer & Coat Tailoring",
-      detail: "Sleeve shortening from crown or cuff, side suppression · 5–7 business days",
-      startingAmount: 55
+      id: "Formal & Event Gown Alterations",
+      name: "Formal & Event Gown Alterations",
+      price: "From $95",
+      turnaround: "1–3 weeks standard",
+      description: "Multi-layer hemming, bodice taking-in, strap adjustments, and custom bustles."
     },
     {
-      name: "Formal & Eveningwear Alterations",
-      detail: "Straps, bodice contouring, multi-layer hems · 7–10 business days",
-      startingAmount: 75
-    },
-    {
-      name: "Bridal Gown Tailoring",
-      detail: "Bustle creation, structural bodice fit, train hemming · 2–4 weeks",
-      startingAmount: 180
-    },
-    {
-      name: "Zipper & Seam Restoration",
-      detail: "Invisible zippers, lining replacement, invisible mending · 3–5 business days",
-      startingAmount: 25
+      id: "Everyday Hemming & Fit Alterations",
+      name: "Everyday Hemming & Fit Alterations",
+      price: "From $35",
+      turnaround: "5–7 days standard",
+      description: "Pants and dress hemming, waist taking-in, zipper replacements, and garment repairs."
     }
   ]
 };

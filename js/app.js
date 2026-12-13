@@ -1,339 +1,485 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const MEASUREMENTS = [
-    { num: "01", name: "Bust / Chest", desc: "Measure around the fullest part of the chest, keeping the tape level across the back.", in: "34.5 in", cm: "87.5 cm" },
-    { num: "02", name: "Natural Waist", desc: "Measure around the narrowest part of the torso, typically just above the navel.", in: "27.0 in", cm: "68.5 cm" },
-    { num: "03", name: "Full Hip", desc: "Stand with feet together and measure around the widest part of the hips and seat.", in: "37.5 in", cm: "95.0 cm" },
-    { num: "04", name: "Hollow to Hem", desc: "Measure straight down from the collarbone hollow to your desired hem length with shoes on.", in: "58.0 in", cm: "147.5 cm" },
-    { num: "05", name: "Inseam", desc: "Measure along the inside leg from the crotch seam down to the desired trouser break.", in: "31.0 in", cm: "78.5 cm" }
-  ];
+(function () {
+  const cfg = window.STUDIO_CONFIG || {};
+  const STORAGE_KEY = "mayama_last_ticket";
+  const STAGE_ORDER = ["Received", "Pinned", "In Sewing", "Ready for Pickup", "Picked Up"];
 
-  const GARMENT_STEPS = ["Received", "Pinned", "In Sewing", "Ready for Pickup"];
+  let currentStep = 1;
   let currentUnit = "in";
-  let compressedPhotos = [];
+  let selectedPhotos = [];
 
-  // Hydrate static studio details from STUDIO_CONFIG
-  document.getElementById("brandName").textContent = STUDIO_CONFIG.brandName;
-  document.getElementById("studioLocationEyebrow").textContent = STUDIO_CONFIG.locationLabel;
-  document.getElementById("heroImage").src = STUDIO_CONFIG.heroImage;
-  document.getElementById("footerLocation").textContent = STUDIO_CONFIG.studioAddress;
-  document.getElementById("footerHours").textContent = `Studio Hours: ${STUDIO_CONFIG.pickupHours}`;
-  document.getElementById("instagramLink").href = STUDIO_CONFIG.instagramUrl;
-  document.getElementById("instagramLink").textContent = `Instagram (${STUDIO_CONFIG.instagramHandle}) ↗`;
-  document.getElementById("emailLink").href = `mailto:${STUDIO_CONFIG.contactEmail}`;
-  document.getElementById("emailLink").textContent = STUDIO_CONFIG.contactEmail;
-
-  // Render Bespoke Lookbook
-  const lookbookGrid = document.getElementById("lookbookGrid");
-  lookbookGrid.innerHTML = STUDIO_CONFIG.lookbookItems.map((item) => `
-    <article class="look-card">
-      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-      <div class="look-card-body">
-        <p class="look-fabric">${escapeHtml(item.fabric)}</p>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p class="look-desc">${escapeHtml(item.description)}</p>
-        <button type="button" class="btn btn-outline btn-sm"
-          data-open-drawer="Bespoke Commission"
-          data-prefill-item="${escapeHtml(item.title)}">
-          Commission Similar
-        </button>
-      </div>
-    </article>
-  `).join("");
-
-  // Render Alterations Menu
-  const alterationsList = document.getElementById("alterationsList");
-  alterationsList.innerHTML = STUDIO_CONFIG.alterationServices.map((svc) => `
-    <div class="service-row">
-      <div class="service-info">
-        <h3>${escapeHtml(svc.name)}</h3>
-        <p class="service-meta">${escapeHtml(svc.detail)}</p>
-      </div>
-      <div class="service-action">
-        <span class="service-price">${escapeHtml(svc.startingPrice)}</span>
-        <button type="button" class="btn btn-outline btn-sm"
-          data-open-drawer="Alterations & Tailoring"
-          data-prefill-item="${escapeHtml(svc.name)}">
-          Request Quote
-        </button>
-      </div>
-    </div>
-  `).join("");
-
-  // Render Measurements
-  function renderMeasurements() {
-    const grid = document.getElementById("measurementGrid");
-    grid.innerHTML = MEASUREMENTS.map((m) => `
-      <div class="measure-card">
-        <p class="measure-num">${m.num}</p>
-        <h3>${m.name}</h3>
-        <p>${m.desc}</p>
-        <div class="measure-sample">Example: ${m[currentUnit]}</div>
-      </div>
-    `).join("");
-  }
-  renderMeasurements();
-
-  document.querySelectorAll(".unit-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".unit-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentUnit = btn.dataset.unit;
-      renderMeasurements();
-    });
-  });
-
-  // Show last generated ticket ID if stored locally
-  const savedTicket = localStorage.getItem("mayama_last_ticket");
-  const savedLastName = localStorage.getItem("mayama_last_name");
-  if (savedTicket && savedLastName) {
-    document.getElementById("recentTicketHint").textContent =
-      `Recent Ticket on this device: ${savedTicket} (${savedLastName})`;
-    document.getElementById("trackTicketId").value = savedTicket;
-    document.getElementById("trackLastName").value = savedLastName;
-  }
-
-  // Drawer Controls
-  const drawer = document.getElementById("bookingDrawer");
+  const drawer = document.getElementById("intakeDrawer");
   const backdrop = document.getElementById("drawerBackdrop");
-  const serviceTypeSelect = document.getElementById("serviceType");
-  const serviceItemInput = document.getElementById("serviceItem");
+  const intakeForm = document.getElementById("intakeForm");
+  const stepBar = document.getElementById("stepBar");
+  const claimTicketPane = document.getElementById("claimTicketPane");
+  const serviceSelect = document.getElementById("serviceItem");
+  const eventDateInput = document.getElementById("eventDate");
+  const photoInput = document.getElementById("photoInput");
+  const photoPreviewList = document.getElementById("photoPreviewList");
 
-  function openDrawer(category = "Bespoke Commission", prefillItem = "") {
-    if ([...serviceTypeSelect.options].some((o) => o.value === category)) {
-      serviceTypeSelect.value = category;
+  function init() {
+    applyBranding();
+    renderLookbook();
+    renderServices();
+    populateServiceSelect();
+    setMinEventDate();
+    restoreLastTicket();
+    bindEvents();
+  }
+
+  function applyBranding() {
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+    if (cfg.brandName) {
+      document.getElementById("brandWordmark").textContent = cfg.brandName;
     }
-    if (prefillItem) {
-      serviceItemInput.value = prefillItem;
+    if (cfg.locationLabel) {
+      document.getElementById("studioLocation").textContent = cfg.locationLabel;
     }
-    drawer.classList.remove("hidden");
+    if (cfg.heroImage) {
+      document.getElementById("heroImage").src = cfg.heroImage;
+    }
+    if (cfg.logoUrl) {
+      const logoImg = document.getElementById("brandLogo");
+      logoImg.src = cfg.logoUrl;
+      logoImg.classList.remove("hidden");
+    }
+  }
+
+  function renderLookbook() {
+    const grid = document.getElementById("lookbookGrid");
+    grid.innerHTML = (cfg.lookbookItems || [])
+      .map(
+        (item) => `
+        <article class="lookbook-card">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          <div class="lookbook-body">
+            <p class="lookbook-fabric">${escapeHtml(item.fabric)}</p>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p class="lookbook-desc">${escapeHtml(item.description)}</p>
+          </div>
+        </article>`
+      )
+      .join("");
+  }
+
+  function renderServices() {
+    const grid = document.getElementById("servicesGrid");
+    grid.innerHTML = (cfg.services || [])
+      .map(
+        (srv) => `
+        <article class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>${escapeHtml(srv.name)}</h3>
+              <span class="service-price">${escapeHtml(srv.price)}</span>
+            </div>
+            <p class="service-desc">${escapeHtml(srv.description)}</p>
+          </div>
+          <div class="service-footer">
+            <span>${escapeHtml(srv.turnaround)}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-book-service="${escapeHtml(srv.id)}">
+              Select Service
+            </button>
+          </div>
+        </article>`
+      )
+      .join("");
+  }
+
+  function populateServiceSelect() {
+    serviceSelect.innerHTML = (cfg.services || [])
+      .map((srv) => `<option value="${escapeHtml(srv.id)}">${escapeHtml(srv.name)} (${escapeHtml(srv.price)})</option>`)
+      .join("");
+  }
+
+  function setMinEventDate() {
+    const today = new Date().toISOString().split("T")[0];
+    eventDateInput.min = today;
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-open-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrawer());
+    });
+
+    document.getElementById("servicesGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-book-service]");
+      if (btn) openDrawer(btn.getAttribute("data-book-service"));
+    });
+
+    // Horizontal gallery Prev / Next controls
+    const track = document.getElementById("lookbookGrid");
+    const prevBtn = document.getElementById("archivePrevBtn");
+    const nextBtn = document.getElementById("archiveNextBtn");
+
+    if (track && prevBtn && nextBtn) {
+      const getStep = () => {
+        const firstCard = track.querySelector(".lookbook-card");
+        return firstCard ? firstCard.getBoundingClientRect().width + 24 : 320;
+      };
+
+      prevBtn.addEventListener("click", () => {
+        track.scrollBy({ left: -getStep(), behavior: "smooth" });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        track.scrollBy({ left: getStep(), behavior: "smooth" });
+      });
+    }
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
+        closeDrawer();
+      }
+    });
+
+    // Step navigation
+    drawer.addEventListener("click", (e) => {
+      const nextBtn = e.target.closest("[data-next-step]");
+      if (nextBtn) {
+        const target = Number(nextBtn.getAttribute("data-next-step"));
+        if (validateStep(currentStep)) goToStep(target);
+      }
+
+      const prevBtn = e.target.closest("[data-prev-step]");
+      if (prevBtn) {
+        goToStep(Number(prevBtn.getAttribute("data-prev-step")));
+      }
+
+      const jumpTab = e.target.closest("[data-step-jump]");
+      if (jumpTab) {
+        const target = Number(jumpTab.getAttribute("data-step-jump"));
+        if (target < currentStep || validateStep(currentStep)) goToStep(target);
+      }
+    });
+
+    // Unit toggle (in <-> cm)
+    document.querySelectorAll(".unit-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextUnit = btn.getAttribute("data-unit");
+        if (nextUnit === currentUnit) return;
+        convertMeasurements(currentUnit, nextUnit);
+        currentUnit = nextUnit;
+        document.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".unit-label").forEach((el) => (el.textContent = currentUnit));
+      });
+    });
+
+    // Fitting window pill buttons
+    document.querySelectorAll("[data-time-pill]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("[data-time-pill]").forEach((p) => p.setAttribute("aria-pressed", "false"));
+        pill.setAttribute("aria-pressed", "true");
+        document.getElementById("preferredTime").value = pill.getAttribute("data-time-pill");
+      });
+    });
+
+    // Phone auto-formatting
+    document.getElementById("phone").addEventListener("input", (e) => {
+      const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+      if (digits.length > 6) {
+        e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      } else if (digits.length > 3) {
+        e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+      } else {
+        e.target.value = digits;
+      }
+    });
+
+    // Photo uploads
+    photoInput.addEventListener("change", handlePhotoSelection);
+
+    // Intake form submit
+    intakeForm.addEventListener("submit", handleIntakeSubmit);
+
+    // Claim ticket actions
+    document.getElementById("copyTicketBtn").addEventListener("click", () => {
+      const id = document.getElementById("ticketDisplayId").textContent;
+      navigator.clipboard?.writeText(id);
+      const btn = document.getElementById("copyTicketBtn");
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = "Copy ID"), 1800);
+    });
+
+    document.getElementById("trackNewTicketBtn").addEventListener("click", () => {
+      closeDrawer();
+      document.getElementById("track").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("trackForm").dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+
+    document.getElementById("newRequestBtn").addEventListener("click", resetIntakeForm);
+
+    // Track order submit
+    document.getElementById("trackForm").addEventListener("submit", handleTrackSubmit);
+  }
+
+  function openDrawer(preselectedService) {
+    if (preselectedService) {
+      serviceSelect.value = preselectedService;
+    }
     backdrop.classList.remove("hidden");
+    drawer.classList.remove("hidden");
     document.body.style.overflow = "hidden";
-    serviceItemInput.focus();
   }
 
   function closeDrawer() {
-    drawer.classList.add("hidden");
     backdrop.classList.add("hidden");
+    drawer.classList.add("hidden");
     document.body.style.overflow = "";
   }
 
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-open-drawer]");
-    if (trigger) {
-      openDrawer(trigger.dataset.openDrawer, trigger.dataset.prefillItem || "");
-    }
-  });
-
-  document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-  backdrop.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
-      closeDrawer();
-    }
-  });
-
-  // Client-side image compression (up to 3 images, max 1200px wide)
-  document.getElementById("photoInput").addEventListener("change", async (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 3);
-    const statusEl = document.getElementById("photoStatus");
-    compressedPhotos = [];
-
-    if (!files.length) {
-      statusEl.textContent = "JPG, PNG, or WebP. Automatically optimized before upload.";
-      return;
-    }
-
-    statusEl.textContent = `Optimizing ${files.length} photo(s)...`;
-    try {
-      for (const file of files) {
-        const compressed = await compressImageFile(file, 1200, 0.8);
-        compressedPhotos.push(compressed);
-      }
-      statusEl.textContent = `${compressedPhotos.length} photo(s) ready to attach.`;
-    } catch {
-      statusEl.textContent = "Could not process one of the selected images. Please try standard JPG/PNG files.";
-    }
-  });
-
-  // Intake Form Submission
-  const intakeForm = document.getElementById("intakeForm");
-  const feedbackEl = document.getElementById("formFeedback");
-  const submitBtn = document.getElementById("submitIntakeBtn");
-
-  intakeForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    feedbackEl.classList.add("hidden");
-    feedbackEl.classList.remove("error");
-
-    // Honeypot check
-    if (document.getElementById("websiteUrl").value.trim() !== "") {
-      return;
-    }
-
-    const payload = {
-      serviceType: serviceTypeSelect.value,
-      serviceItem: serviceItemInput.value.trim(),
-      firstName: document.getElementById("firstName").value.trim(),
-      lastName: document.getElementById("lastName").value.trim(),
-      email: document.getElementById("clientEmail").value.trim(),
-      phone: document.getElementById("clientPhone").value.trim(),
-      eventDate: document.getElementById("eventDate").value,
-      preferredTime: document.getElementById("preferredTime").value,
-      isRush: document.getElementById("isRush").checked,
-      notes: document.getElementById("notes").value.trim(),
-      photos: compressedPhotos
-    };
-
-    if (!payload.serviceItem || !payload.firstName || !payload.lastName || !payload.email || !payload.phone) {
-      showFeedback("Please complete all required fields marked with *.", true);
-      return;
-    }
-
-    if (!STUDIO_CONFIG.appsScriptUrl || STUDIO_CONFIG.appsScriptUrl.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-      showFeedback(
-        "Backend URL not configured yet. Paste your Google Apps Script Web App URL into js/config.js to activate live submissions.",
-        true
-      );
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-
-    try {
-      const response = await fetch(STUDIO_CONFIG.appsScriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-
-      const result = await response.json();
-      if (!result.ok) {
-        throw new Error(result.error || "Submission failed.");
-      }
-
-      localStorage.setItem("mayama_last_ticket", result.ticketId);
-      localStorage.setItem("mayama_last_name", payload.lastName);
-      document.getElementById("trackTicketId").value = result.ticketId;
-      document.getElementById("trackLastName").value = payload.lastName;
-
-      showFeedback(
-        `Request confirmed. Your Claim Ticket ID is ${result.ticketId}. A confirmation email has been sent to ${payload.email}.`,
-        false
-      );
-      intakeForm.reset();
-      compressedPhotos = [];
-      document.getElementById("photoStatus").textContent = "JPG, PNG, or WebP. Automatically optimized before upload.";
-    } catch (err) {
-      showFeedback(
-        `Unable to reach the studio server (${err.message}). Please DM ${STUDIO_CONFIG.instagramHandle} or email ${STUDIO_CONFIG.contactEmail}.`,
-        true
-      );
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Request";
-    }
-  });
-
-  function showFeedback(message, isError) {
-    feedbackEl.textContent = message;
-    feedbackEl.classList.toggle("error", isError);
-    feedbackEl.classList.remove("hidden");
+  function goToStep(stepNumber) {
+    currentStep = stepNumber;
+    document.querySelectorAll(".form-step").forEach((el) => {
+      el.classList.toggle("hidden", Number(el.getAttribute("data-step")) !== stepNumber);
+    });
+    document.querySelectorAll(".step-tab").forEach((tab) => {
+      tab.classList.toggle("active", Number(tab.getAttribute("data-step-jump")) === stepNumber);
+    });
   }
 
-  // Live Order Status Lookup
-  const trackForm = document.getElementById("trackForm");
-  const trackResult = document.getElementById("trackResult");
-  const trackBtn = document.getElementById("trackSubmitBtn");
-
-  trackForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const ticketId = document.getElementById("trackTicketId").value.trim().toUpperCase();
-    const lastName = document.getElementById("trackLastName").value.trim();
-
-    if (!ticketId || !lastName) return;
-
-    if (!STUDIO_CONFIG.appsScriptUrl || STUDIO_CONFIG.appsScriptUrl.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-      trackResult.innerHTML = `<p>Connect your Google Apps Script URL in <code>js/config.js</code> to enable live order tracking.</p>`;
-      trackResult.classList.remove("hidden");
-      return;
-    }
-
-    trackBtn.disabled = true;
-    trackBtn.textContent = "Checking...";
-
-    try {
-      const url = `${STUDIO_CONFIG.appsScriptUrl}?ticketId=${encodeURIComponent(ticketId)}&lastName=${encodeURIComponent(lastName)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-
-      if (!data.ok) {
-        trackResult.innerHTML = `<p>${escapeHtml(data.error || "No matching order found. Please verify your Ticket ID and Last Name.")}</p>`;
-        trackResult.classList.remove("hidden");
-        return;
+  function validateStep(stepNumber) {
+    const stepEl = document.querySelector(`.form-step[data-step="${stepNumber}"]`);
+    const requiredInputs = stepEl.querySelectorAll("[required]");
+    for (const input of requiredInputs) {
+      if (!input.checkValidity()) {
+        input.reportValidity();
+        return false;
       }
-
-      const activeIdx = GARMENT_STEPS.findIndex(
-        (s) => s.toLowerCase() === String(data.garmentStatus || "").toLowerCase()
-      );
-
-      const stepsHtml = GARMENT_STEPS.map((step, idx) => {
-        let cls = "step-pill";
-        if (idx < activeIdx) cls += " done";
-        if (idx === activeIdx) cls += " current";
-        return `<div class="${cls}">${step}</div>`;
-      }).join("");
-
-      trackResult.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div>
-            <p class="eyebrow" style="margin-bottom:4px;">TICKET ${escapeHtml(data.ticketId)}</p>
-            <h3>${escapeHtml(data.serviceItem)}</h3>
-          </div>
-          <span class="step-pill current">${escapeHtml(data.garmentStatus)}</span>
-        </div>
-        <div class="status-steps">${stepsHtml}</div>
-        <div class="track-meta-grid">
-          <div><strong>Payment Status:</strong><br>${escapeHtml(data.paymentStatus || "Deposit Due")}</div>
-          <div><strong>Balance Due:</strong><br>${escapeHtml(data.balanceDue || "TBD at Fitting")}</div>
-          <div><strong>Pickup Hours:</strong><br>${escapeHtml(STUDIO_CONFIG.pickupHours)}</div>
-        </div>
-      `;
-      trackResult.classList.remove("hidden");
-    } catch {
-      trackResult.innerHTML = `<p>Could not retrieve order status right now. Please try again shortly.</p>`;
-      trackResult.classList.remove("hidden");
-    } finally {
-      trackBtn.disabled = false;
-      trackBtn.textContent = "Check Status";
     }
-  });
+    return true;
+  }
 
-  function compressImageFile(file, maxWidth, quality) {
+  function convertMeasurements(fromUnit, toUnit) {
+    const factor = fromUnit === "in" && toUnit === "cm" ? 2.54 : 1 / 2.54;
+    ["bust", "waist", "hips"].forEach((id) => {
+      const el = document.getElementById(id);
+      const val = parseFloat(el.value);
+      if (!Number.isNaN(val) && val > 0) {
+        el.value = (val * factor).toFixed(1);
+      }
+    });
+  }
+
+  async function handlePhotoSelection(e) {
+    const files = Array.from(e.target.files || []).slice(0, 3 - selectedPhotos.length);
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) continue;
+      const base64 = await resizeAndEncodeImage(file, 1200, 0.82);
+      selectedPhotos.push({
+        name: file.name,
+        mimeType: "image/jpeg",
+        data: base64
+      });
+    }
+    photoInput.value = "";
+    renderPhotoPreviews();
+  }
+
+  function renderPhotoPreviews() {
+    photoPreviewList.innerHTML = selectedPhotos
+      .map(
+        (photo, idx) => `
+        <div class="photo-thumb">
+          <img src="data:${photo.mimeType};base64,${photo.data}" alt="Reference ${idx + 1}" />
+          <button type="button" class="photo-remove" data-remove-photo="${idx}" aria-label="Remove photo">&times;</button>
+        </div>`
+      )
+      .join("");
+
+    photoPreviewList.querySelectorAll("[data-remove-photo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPhotos.splice(Number(btn.getAttribute("data-remove-photo")), 1);
+        renderPhotoPreviews();
+      });
+    });
+  }
+
+  function resizeAndEncodeImage(file, maxDim, quality) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const scale = Math.min(1, maxWidth / img.width);
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const dataUrl = canvas.toDataURL("image/jpeg", quality);
-          resolve({
-            name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
-            mimeType: "image/jpeg",
-            base64: dataUrl.split(",")[1]
-          });
+          resolve(dataUrl.split(",")[1]);
         };
         img.onerror = reject;
-        img.src = event.target.result;
+        img.src = reader.result;
       };
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
+  }
+
+  async function handleIntakeSubmit(e) {
+    e.preventDefault();
+    if (!validateStep(3)) return;
+
+    const errorEl = document.getElementById("intakeError");
+    const submitBtn = document.getElementById("intakeSubmitBtn");
+    errorEl.classList.add("hidden");
+
+    if (!cfg.appsScriptUrl || cfg.appsScriptUrl.includes("YOUR_APPS_SCRIPT")) {
+      errorEl.textContent = "Backend URL is not configured yet in js/config.js.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    const payload = {
+      website: document.getElementById("hpWebsite").value,
+      serviceItem: serviceSelect.value,
+      eventDate: eventDateInput.value,
+      isRush: document.getElementById("isRush").checked,
+      notes: document.getElementById("notes").value.trim(),
+      measurementUnit: currentUnit,
+      bust: document.getElementById("bust").value,
+      waist: document.getElementById("waist").value,
+      hips: document.getElementById("hips").value,
+      firstName: document.getElementById("firstName").value.trim(),
+      lastName: document.getElementById("lastName").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      preferredTime: document.getElementById("preferredTime").value,
+      photos: selectedPhotos
+    };
+
+    try {
+      const res = await fetch(cfg.appsScriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Unable to submit request.");
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ticketId: data.ticketId, lastName: payload.lastName })
+      );
+      document.getElementById("trackTicketId").value = data.ticketId;
+      document.getElementById("trackLastName").value = payload.lastName;
+
+      document.getElementById("drawerEyebrow").textContent = "Confirmed";
+      document.getElementById("drawerTitle").textContent = "Claim Ticket Issued";
+      document.getElementById("ticketDisplayId").textContent = data.ticketId;
+      document.getElementById("ticketClientEmail").textContent = payload.email;
+      document.getElementById("ticketClientName").textContent = `${payload.firstName} ${payload.lastName}`;
+      document.getElementById("ticketServiceName").textContent = payload.serviceItem;
+      document.getElementById("ticketTargetDate").textContent = payload.eventDate;
+      document.getElementById("ticketFittingWindow").textContent = payload.preferredTime;
+
+      intakeForm.classList.add("hidden");
+      stepBar.classList.add("hidden");
+      claimTicketPane.classList.remove("hidden");
+    } catch (err) {
+      errorEl.textContent = err.message || "Submission failed. Please try again.";
+      errorEl.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Request";
+    }
+  }
+
+  function resetIntakeForm() {
+    intakeForm.reset();
+    selectedPhotos = [];
+    renderPhotoPreviews();
+    goToStep(1);
+    document.getElementById("drawerEyebrow").textContent = "Studio Intake";
+    document.getElementById("drawerTitle").textContent = "Start a Request";
+    claimTicketPane.classList.add("hidden");
+    stepBar.classList.remove("hidden");
+    intakeForm.classList.remove("hidden");
+  }
+
+  function restoreLastTicket() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.ticketId) {
+        document.getElementById("trackTicketId").value = saved.ticketId;
+        document.getElementById("trackLastName").value = saved.lastName || "";
+      }
+    } catch (_) {}
+  }
+
+  async function handleTrackSubmit(e) {
+    e.preventDefault();
+    const ticketId = document.getElementById("trackTicketId").value.trim().toUpperCase();
+    const lastName = document.getElementById("trackLastName").value.trim();
+    const errorEl = document.getElementById("trackError");
+    const resultEl = document.getElementById("trackResult");
+    const btn = document.getElementById("trackSubmitBtn");
+
+    errorEl.classList.add("hidden");
+    if (!ticketId || !lastName) {
+      errorEl.textContent = "Please enter both your Ticket ID and Last Name.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
+    if (!cfg.appsScriptUrl || cfg.appsScriptUrl.includes("YOUR_APPS_SCRIPT")) {
+      errorEl.textContent = "Backend URL is not configured yet in js/config.js.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Checking...";
+
+    try {
+      const url = `${cfg.appsScriptUrl}?ticketId=${encodeURIComponent(ticketId)}&lastName=${encodeURIComponent(lastName)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Order not found.");
+
+      document.getElementById("resTicketId").textContent = data.ticketId;
+      document.getElementById("resServiceItem").textContent = data.serviceItem;
+      document.getElementById("resGarmentStatus").textContent = data.garmentStatus;
+      document.getElementById("resEventDate").textContent = data.eventDate || "—";
+      document.getElementById("resPaymentStatus").textContent = data.paymentStatus || "Deposit Due";
+      document.getElementById("resBalanceDue").textContent = formatUsd(data.balanceDue);
+
+      const rushBadge = document.getElementById("resRushBadge");
+      rushBadge.classList.toggle("hidden", !data.isRush);
+
+      updateProgressStepper(data.garmentStatus);
+      resultEl.classList.remove("hidden");
+    } catch (err) {
+      resultEl.classList.add("hidden");
+      errorEl.textContent = err.message || "Could not locate that order.";
+      errorEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Check Status";
+    }
+  }
+
+  function updateProgressStepper(status) {
+    const activeIndex = STAGE_ORDER.indexOf(status);
+    document.querySelectorAll("#progressStepper li").forEach((li, idx) => {
+      li.classList.remove("done", "current");
+      if (idx < activeIndex) li.classList.add("done");
+      if (idx === activeIndex) li.classList.add("current");
+    });
+  }
+
+  function formatUsd(val) {
+    const num = Number(val);
+    if (Number.isNaN(num)) return "$0.00";
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(num);
   }
 
   function escapeHtml(str) {
@@ -341,7 +487,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/"/g, "&quot;");
   }
-});
+
+  init();
+})();
