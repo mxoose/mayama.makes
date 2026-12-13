@@ -48,17 +48,30 @@
   function renderLookbook() {
     const grid = document.getElementById("lookbookGrid");
     grid.innerHTML = (cfg.lookbookItems || [])
-      .map(
-        (item) => `
+      .map((item) => {
+        const mediaHtml = item.video
+          ? `<video
+               src="${escapeHtml(item.video)}"
+               ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""}
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata"
+               aria-label="${escapeHtml(item.title)}"
+             ></video>`
+          : `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`;
+
+        return `
         <article class="lookbook-card">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          ${mediaHtml}
           <div class="lookbook-body">
             <p class="lookbook-fabric">${escapeHtml(item.fabric)}</p>
             <h3>${escapeHtml(item.title)}</h3>
             <p class="lookbook-desc">${escapeHtml(item.description)}</p>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
   }
 
@@ -107,7 +120,6 @@
       if (btn) openDrawer(btn.getAttribute("data-book-service"));
     });
 
-    // Horizontal gallery Prev / Next controls
     const track = document.getElementById("lookbookGrid");
     const prevBtn = document.getElementById("archivePrevBtn");
     const nextBtn = document.getElementById("archiveNextBtn");
@@ -136,7 +148,6 @@
       }
     });
 
-    // Step navigation
     drawer.addEventListener("click", (e) => {
       const nextBtn = e.target.closest("[data-next-step]");
       if (nextBtn) {
@@ -156,7 +167,6 @@
       }
     });
 
-    // Unit toggle (in <-> cm)
     document.querySelectorAll(".unit-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextUnit = btn.getAttribute("data-unit");
@@ -168,7 +178,6 @@
       });
     });
 
-    // Fitting window pill buttons
     document.querySelectorAll("[data-time-pill]").forEach((pill) => {
       pill.addEventListener("click", () => {
         document.querySelectorAll("[data-time-pill]").forEach((p) => p.setAttribute("aria-pressed", "false"));
@@ -177,7 +186,6 @@
       });
     });
 
-    // Phone auto-formatting
     document.getElementById("phone").addEventListener("input", (e) => {
       const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
       if (digits.length > 6) {
@@ -189,13 +197,9 @@
       }
     });
 
-    // Photo uploads
     photoInput.addEventListener("change", handlePhotoSelection);
-
-    // Intake form submit
     intakeForm.addEventListener("submit", handleIntakeSubmit);
 
-    // Claim ticket actions
     document.getElementById("copyTicketBtn").addEventListener("click", () => {
       const id = document.getElementById("ticketDisplayId").textContent;
       navigator.clipboard?.writeText(id);
@@ -211,12 +215,11 @@
     });
 
     document.getElementById("newRequestBtn").addEventListener("click", resetIntakeForm);
-
-    // Track order submit
     document.getElementById("trackForm").addEventListener("submit", handleTrackSubmit);
   }
 
   function openDrawer(preselectedService) {
+    resetIntakeForm();
     if (preselectedService) {
       serviceSelect.value = preselectedService;
     }
@@ -229,6 +232,7 @@
     backdrop.classList.add("hidden");
     drawer.classList.add("hidden");
     document.body.style.overflow = "";
+    resetIntakeForm();
   }
 
   function goToStep(stepNumber) {
@@ -397,6 +401,17 @@
     intakeForm.reset();
     selectedPhotos = [];
     renderPhotoPreviews();
+    currentUnit = "in";
+    document.querySelectorAll(".unit-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-unit") === "in");
+    });
+    document.querySelectorAll(".unit-label").forEach((el) => (el.textContent = "in"));
+    document.querySelectorAll("[data-time-pill]").forEach((p, idx) => {
+      p.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+    });
+    document.getElementById("preferredTime").value = "Morning (9am–12pm)";
+    const errorEl = document.getElementById("intakeError");
+    if (errorEl) errorEl.classList.add("hidden");
     goToStep(1);
     document.getElementById("drawerEyebrow").textContent = "Studio Intake";
     document.getElementById("drawerTitle").textContent = "Start a Request";
