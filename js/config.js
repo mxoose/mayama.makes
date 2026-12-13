@@ -1,7 +1,7 @@
 window.STUDIO_CONFIG = {
   brandName: "mayama.makes",
   // Set to "assets/logo.png" once you add your logo file to the repository
-  logoUrl: "assets/brand/Mayama-Makes-logo(1).png",
+  logoUrl: "assets/brand/Mayama-Makes-logo-nobg.png",
   locationLabel: "By Appointment Only • USD Pricing",
 
   // Replace with your deployed Google Apps Script Web App (/exec) URL
