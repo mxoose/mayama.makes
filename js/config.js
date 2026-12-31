@@ -31,25 +31,25 @@ window.STUDIO_CONFIG = {
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
-      title: "Event Gown Fit & Bustle",
+      title: "Event Gown t & Bustle",
       fabric: "Lace & Silk Organza",
       description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
-      title: "Tailored Linen Two-Piece",
+      title: "Tailored Li Two-Piece",
       fabric: "Belgian Flax Linen",
       description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
-      title: "Event Gown Fit & Bustle",
+      title: "Event Gown Fit & B",
       fabric: "Lace & Silk Organza",
       description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     },
     {
-      title: "Tailored Linen Two-Piece",
+      title: "Tailored Linen Two-P",
       fabric: "Belgian Flax Linen",
       description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
