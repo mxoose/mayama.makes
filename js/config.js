@@ -1,7 +1,7 @@
 window.STUDIO_CONFIG = {
   brandName: "mayama.makes",
   logoUrl: "assets/brand/logo.png",
-  heroImage: "assets/brand/logo.png",
+  heroImage: "assets/gallery/IMG_0144.PNG",
   locationLabel: "By Appointment Only - Charlotte, NC",
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2_Ma7x2XOsd6yxZf3Ua3mjyFiwCDMjcapxaQguOv5-yjMWXs62Lnc4zNg9-L99OzLyA/exec",
 
@@ -10,7 +10,7 @@ window.STUDIO_CONFIG = {
       title: "Custom Silk Evening Dress",
       fabric: "100% Silk Charmeuse",
       description: "Made-to-measure bias silhouette with hand-rolled hem and clean lined bodice.",
-      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+      image: "assets/gallery/IMG_0142.PNG"
     },
     {
       title: "Handcrafted Crochet & Knit Set",
