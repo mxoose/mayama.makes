@@ -326,12 +326,19 @@ h3 {
   background-color: var(--bg);
 }
 
-.lookbook-card img,
-.lookbook-card video {
+.lookbook-card img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: contain;
   object-position: center;
+  display: block;
+  background-color: var(--bg-alt);
+}
+
+.lookbook-card video {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
   display: block;
   background-color: var(--bg-alt);
 }
