@@ -1,7 +1,7 @@
 window.STUDIO_CONFIG = {
   brandName: "mayama.makes",
   logoUrl: "assets/brand/logo.png",
-  heroImage: "assets/brand/logo.png",
+  //heroImage: "assets/brand/logo.png",
   heroVideo: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4",
   locationLabel: "By Appointment Only - Charlotte, NC",
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2_Ma7x2XOsd6yxZf3Ua3mjyFiwCDMjcapxaQguOv5-yjMWXs62Lnc4zNg9-L99OzLyA/exec",
