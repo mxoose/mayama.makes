@@ -29,15 +29,9 @@
 
   function applyBranding() {
     document.getElementById("footerYear").textContent = new Date().getFullYear();
-    if (cfg.brandName) {
-      document.getElementById("brandWordmark").textContent = cfg.brandName;
-    }
-    if (cfg.locationLabel) {
-      document.getElementById("studioLocation").textContent = cfg.locationLabel;
-    }
-    if (cfg.heroImage) {
-      document.getElementById("heroImage").src = cfg.heroImage;
-    }
+    if (cfg.brandName) document.getElementById("brandWordmark").textContent = cfg.brandName;
+    if (cfg.locationLabel) document.getElementById("studioLocation").textContent = cfg.locationLabel;
+    if (cfg.heroImage) document.getElementById("heroImage").src = cfg.heroImage;
     if (cfg.logoUrl) {
       const logoImg = document.getElementById("brandLogo");
       logoImg.src = cfg.logoUrl;
@@ -53,11 +47,7 @@
           ? `<video
                src="${escapeHtml(item.video)}"
                ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""}
-               autoplay
-               muted
-               loop
-               playsinline
-               preload="metadata"
+               autoplay muted loop playsinline preload="metadata"
                aria-label="${escapeHtml(item.title)}"
              ></video>`
           : `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`;
@@ -106,8 +96,7 @@
   }
 
   function setMinEventDate() {
-    const today = new Date().toISOString().split("T")[0];
-    eventDateInput.min = today;
+    eventDateInput.min = new Date().toISOString().split("T")[0];
   }
 
   function bindEvents() {
@@ -123,43 +112,29 @@
     const track = document.getElementById("lookbookGrid");
     const prevBtn = document.getElementById("archivePrevBtn");
     const nextBtn = document.getElementById("archiveNextBtn");
-
     if (track && prevBtn && nextBtn) {
       const getStep = () => {
         const firstCard = track.querySelector(".lookbook-card");
         return firstCard ? firstCard.getBoundingClientRect().width + 24 : 320;
       };
-
-      prevBtn.addEventListener("click", () => {
-        track.scrollBy({ left: -getStep(), behavior: "smooth" });
-      });
-
-      nextBtn.addEventListener("click", () => {
-        track.scrollBy({ left: getStep(), behavior: "smooth" });
-      });
+      prevBtn.addEventListener("click", () => track.scrollBy({ left: -getStep(), behavior: "smooth" }));
+      nextBtn.addEventListener("click", () => track.scrollBy({ left: getStep(), behavior: "smooth" }));
     }
 
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
-        closeDrawer();
-      }
+      if (e.key === "Escape" && !drawer.classList.contains("hidden")) closeDrawer();
     });
 
     drawer.addEventListener("click", (e) => {
-      const nextBtn = e.target.closest("[data-next-step]");
-      if (nextBtn) {
-        const target = Number(nextBtn.getAttribute("data-next-step"));
+      const nextBtnEl = e.target.closest("[data-next-step]");
+      if (nextBtnEl) {
+        const target = Number(nextBtnEl.getAttribute("data-next-step"));
         if (validateStep(currentStep)) goToStep(target);
       }
-
-      const prevBtn = e.target.closest("[data-prev-step]");
-      if (prevBtn) {
-        goToStep(Number(prevBtn.getAttribute("data-prev-step")));
-      }
-
+      const prevBtnEl = e.target.closest("[data-prev-step]");
+      if (prevBtnEl) goToStep(Number(prevBtnEl.getAttribute("data-prev-step")));
       const jumpTab = e.target.closest("[data-step-jump]");
       if (jumpTab) {
         const target = Number(jumpTab.getAttribute("data-step-jump"));
@@ -188,13 +163,9 @@
 
     document.getElementById("phone").addEventListener("input", (e) => {
       const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
-      if (digits.length > 6) {
-        e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-      } else if (digits.length > 3) {
-        e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
-      } else {
-        e.target.value = digits;
-      }
+      if (digits.length > 6) e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      else if (digits.length > 3) e.target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+      else e.target.value = digits;
     });
 
     photoInput.addEventListener("change", handlePhotoSelection);
@@ -220,9 +191,7 @@
 
   function openDrawer(preselectedService) {
     resetIntakeForm();
-    if (preselectedService) {
-      serviceSelect.value = preselectedService;
-    }
+    if (preselectedService) serviceSelect.value = preselectedService;
     backdrop.classList.remove("hidden");
     drawer.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -247,8 +216,7 @@
 
   function validateStep(stepNumber) {
     const stepEl = document.querySelector(`.form-step[data-step="${stepNumber}"]`);
-    const requiredInputs = stepEl.querySelectorAll("[required]");
-    for (const input of requiredInputs) {
+    for (const input of stepEl.querySelectorAll("[required]")) {
       if (!input.checkValidity()) {
         input.reportValidity();
         return false;
@@ -262,9 +230,7 @@
     ["bust", "waist", "hips"].forEach((id) => {
       const el = document.getElementById(id);
       const val = parseFloat(el.value);
-      if (!Number.isNaN(val) && val > 0) {
-        el.value = (val * factor).toFixed(1);
-      }
+      if (!Number.isNaN(val) && val > 0) el.value = (val * factor).toFixed(1);
     });
   }
 
@@ -273,11 +239,7 @@
     for (const file of files) {
       if (!file.type.startsWith("image/")) continue;
       const base64 = await resizeAndEncodeImage(file, 1200, 0.82);
-      selectedPhotos.push({
-        name: file.name,
-        mimeType: "image/jpeg",
-        data: base64
-      });
+      selectedPhotos.push({ name: file.name, mimeType: "image/jpeg", data: base64 });
     }
     photoInput.value = "";
     renderPhotoPreviews();
@@ -312,10 +274,8 @@
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", quality);
-          resolve(dataUrl.split(",")[1]);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality).split(",")[1]);
         };
         img.onerror = reject;
         img.src = reader.result;
@@ -369,10 +329,7 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Unable to submit request.");
 
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ ticketId: data.ticketId, lastName: payload.lastName })
-      );
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ticketId: data.ticketId, lastName: payload.lastName }));
       document.getElementById("trackTicketId").value = data.ticketId;
       document.getElementById("trackLastName").value = payload.lastName;
 
@@ -402,13 +359,9 @@
     selectedPhotos = [];
     renderPhotoPreviews();
     currentUnit = "in";
-    document.querySelectorAll(".unit-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-unit") === "in");
-    });
+    document.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-unit") === "in"));
     document.querySelectorAll(".unit-label").forEach((el) => (el.textContent = "in"));
-    document.querySelectorAll("[data-time-pill]").forEach((p, idx) => {
-      p.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
-    });
+    document.querySelectorAll("[data-time-pill]").forEach((p, idx) => p.setAttribute("aria-pressed", idx === 0 ? "true" : "false"));
     document.getElementById("preferredTime").value = "Morning (9am–12pm)";
     const errorEl = document.getElementById("intakeError");
     if (errorEl) errorEl.classList.add("hidden");
@@ -460,16 +413,26 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Order not found.");
 
+      const hasQuote = Number(data.totalAmount || 0) > 0;
+      const rushFee = Number(data.rushFee || 0);
+
       document.getElementById("resTicketId").textContent = data.ticketId;
       document.getElementById("resServiceItem").textContent = data.serviceItem;
       document.getElementById("resGarmentStatus").textContent = data.garmentStatus;
       document.getElementById("resEventDate").textContent = data.eventDate || "—";
-      document.getElementById("resPaymentStatus").textContent = data.paymentStatus || "Deposit Due";
-      document.getElementById("resBalanceDue").textContent = formatUsd(data.balanceDue);
+      document.getElementById("resPaymentStatus").textContent = data.paymentStatus || "Pending Quote";
 
-      const rushBadge = document.getElementById("resRushBadge");
-      rushBadge.classList.toggle("hidden", !data.isRush);
+      document.getElementById("resQuoteRow")?.classList.toggle("hidden", !hasQuote);
+      if (hasQuote) document.getElementById("resQuoteAmount").textContent = formatUsd(data.quoteAmount);
 
+      document.getElementById("resRushRow")?.classList.toggle("hidden", !(hasQuote && rushFee > 0));
+      if (hasQuote && rushFee > 0) document.getElementById("resRushFee").textContent = formatUsd(rushFee);
+
+      document.getElementById("resTotalAmount").textContent = hasQuote ? formatUsd(data.totalAmount) : "Pending Review";
+      document.getElementById("resDepositDue").textContent = hasQuote ? formatUsd(data.depositDue) : "—";
+      document.getElementById("resBalanceDue").textContent = hasQuote ? formatUsd(data.balanceDue) : "—";
+
+      document.getElementById("resRushBadge").classList.toggle("hidden", !data.isRush);
       updateProgressStepper(data.garmentStatus);
       resultEl.classList.remove("hidden");
     } catch (err) {

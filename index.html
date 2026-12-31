@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="mayama.makes Home">
-        <img id="brandLogo" class="brand-logo hidden" src="assets/brand/logo.png"/>
+        <img id="brandLogo" class="brand-logo hidden" src="assets/brand/logo.png" alt="mayama.makes logo" />
         <span id="brandWordmark" class="brand-wordmark"></span>
       </a>
 
@@ -98,7 +98,7 @@
           <p class="eyebrow">Client Status</p>
           <h2>Track Your Order</h2>
           <p class="lead">
-            Enter your claim ticket ID and last name to view live studio progress, target dates, and remaining balance.
+            Enter your claim ticket ID and last name to view live studio progress, target dates, quote breakdown, and remaining balance.
           </p>
         </div>
 
@@ -138,19 +138,35 @@
             <dl class="summary-list">
               <div>
                 <dt>Current Stage</dt>
-                <dd id="resGarmentStatus">—</dd>
+                <dd id="resGarmentStatus">&mdash;</dd>
               </div>
               <div>
                 <dt>Target Date</dt>
-                <dd id="resEventDate">—</dd>
+                <dd id="resEventDate">&mdash;</dd>
               </div>
               <div>
                 <dt>Payment Status</dt>
-                <dd id="resPaymentStatus">—</dd>
+                <dd id="resPaymentStatus">Pending Quote</dd>
+              </div>
+              <div id="resQuoteRow" class="hidden">
+                <dt>Base Quote</dt>
+                <dd id="resQuoteAmount">&mdash;</dd>
+              </div>
+              <div id="resRushRow" class="hidden">
+                <dt>Rush Fee (25%)</dt>
+                <dd id="resRushFee">&mdash;</dd>
+              </div>
+              <div>
+                <dt>Total</dt>
+                <dd id="resTotalAmount">Pending Review</dd>
+              </div>
+              <div>
+                <dt>Deposit Due (50%)</dt>
+                <dd id="resDepositDue">&mdash;</dd>
               </div>
               <div>
                 <dt>Balance Due</dt>
-                <dd id="resBalanceDue">$0.00</dd>
+                <dd id="resBalanceDue">&mdash;</dd>
               </div>
             </dl>
           </div>
@@ -324,19 +340,19 @@
         <dl class="summary-list">
           <div>
             <dt>Client</dt>
-            <dd id="ticketClientName">—</dd>
+            <dd id="ticketClientName">&mdash;</dd>
           </div>
           <div>
             <dt>Service</dt>
-            <dd id="ticketServiceName">—</dd>
+            <dd id="ticketServiceName">&mdash;</dd>
           </div>
           <div>
             <dt>Target Date</dt>
-            <dd id="ticketTargetDate">—</dd>
+            <dd id="ticketTargetDate">&mdash;</dd>
           </div>
           <div>
             <dt>Preferred Window</dt>
-            <dd id="ticketFittingWindow">—</dd>
+            <dd id="ticketFittingWindow">&mdash;</dd>
           </div>
         </dl>
 
