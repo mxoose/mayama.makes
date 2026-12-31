@@ -29,6 +29,30 @@ window.STUDIO_CONFIG = {
       fabric: "Belgian Flax Linen",
       description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
       video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+    },
+    {
+      title: "Event Gown Fit & Bustle",
+      fabric: "Lace & Silk Organza",
+      description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+    },
+    {
+      title: "Tailored Linen Two-Piece",
+      fabric: "Belgian Flax Linen",
+      description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+    },
+    {
+      title: "Event Gown Fit & Bustle",
+      fabric: "Lace & Silk Organza",
+      description: "Custom waist taking-in, strap adjustment, and concealed bustle engineering.",
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
+    },
+    {
+      title: "Tailored Linen Two-Piece",
+      fabric: "Belgian Flax Linen",
+      description: "Relaxed custom-sewn jacket paired with high-rise pleated trousers.",
+      video: "assets/gallery/ScreenRecording_12-13-2026 09-53-46_1.mp4"
     }
   ],
 
